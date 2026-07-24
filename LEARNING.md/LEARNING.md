@@ -888,3 +888,38 @@ To improve maintainability, readability, reusability, and testing.
 - Features section
 - Responsive feature cards
 - Lucide React icons
+
+
+## Sprint 6 - How It Works
+
+### React
+- Rendering timeline cards with map()
+- Single Responsibility Principle
+- Component composition
+
+### CSS
+- Responsive Grid
+- Hover animations
+- Card layouts
+
+### Built
+- How It Works section
+- Four-step workflow
+- Responsive timeline cards
+
+
+## Sprint 7 - CTA Section
+
+### React
+- Reusable components
+- React Router navigation
+- Component composition
+
+### CSS
+- Linear gradients
+- Centered layouts
+- Reusing button styles
+
+### Built
+- Premium Call-To-Action section
+- Navigation to Simulation page
