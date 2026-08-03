@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { Link } from "react-router-dom";
+import AuthLayout from "../components/auth/AuthLayout";
 
 function Signup() {
 
@@ -30,7 +32,7 @@ function Signup() {
 
             alert(response.data.message);
 
-            navigate("/login");
+            navigate("/");
 
         }
 
@@ -50,58 +52,86 @@ function Signup() {
 
     return (
 
-        <section className="auth-page">
+        <AuthLayout
+        title="Create Account"
+        subtitle="Create your Sentra account to start monitoring industrial safety."
+    >
 
-            <h1>Signup</h1>
+        <form
+            className="auth-form"
+            onSubmit={handleSignup}
+        >
 
-            <form onSubmit={handleSignup}>
+            <label>
+
+                Name
 
                 <input
-
                     type="text"
-
-                    placeholder="Name"
-
+                    placeholder="Enter your name"
                     value={name}
-
                     onChange={(e)=>setName(e.target.value)}
-
+                    required
                 />
 
-                <input
+            </label>
 
+            <label>
+
+                Email
+
+                <input
                     type="email"
-
-                    placeholder="Email"
-
+                    placeholder="Enter your email"
                     value={email}
-
                     onChange={(e)=>setEmail(e.target.value)}
-
+                    required
                 />
+
+            </label>
+
+            <label>
+
+                Password
 
                 <input
-
                     type="password"
-
-                    placeholder="Password"
-
+                    placeholder="Create a password"
                     value={password}
-
                     onChange={(e)=>setPassword(e.target.value)}
-
+                    required
                 />
 
-                <button type="submit">
+            </label>
 
-                    Signup
+            <button
+                type="submit"
+                className="btn-primary auth-submit"
+            >
 
-                </button>
+                Create Account
 
-            </form>
+            </button>
 
-        </section>
+        </form>
 
+        <div className="auth-footer">
+
+            <p>
+
+                Already have an account?{" "}
+
+                <Link to="/login">
+
+                    Login
+
+                </Link>
+
+            </p>
+
+        </div>
+
+    </AuthLayout>
     );
 
 }

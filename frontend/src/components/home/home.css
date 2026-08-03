@@ -42,11 +42,14 @@
 
 .hero h1{
 
-    font-size:64px;
+    background:linear-gradient(
+        90deg,
+        white,
+        #f97316
+    );
 
-    color:var(--heading);
-
-    margin:0;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
 
 }
 
@@ -78,7 +81,7 @@
 
     display:flex;
 
-    gap:20px;
+    gap:28px;
 
     margin-top:40px;
 
@@ -264,6 +267,7 @@
     transition:.3s;
 
     cursor:pointer;
+    height:100%;
 
 }
 

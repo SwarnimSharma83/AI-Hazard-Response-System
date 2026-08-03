@@ -11,7 +11,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-
+import { House } from "lucide-react";
 import "./sidebar.css";
 
 function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
@@ -54,6 +54,11 @@ function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
             </div>
 
             <nav>
+
+                    <NavLink to="/">
+                        <House size={20} />
+                        <span>Home</span>
+                    </NavLink>
 
                 <NavLink to="/dashboard">
                     <FaChartPie />

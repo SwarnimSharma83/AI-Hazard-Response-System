@@ -23,7 +23,7 @@ function Layout() {
             />
 
             <div
-                className={`content-wrapper ${isSidebarOpen ? "content-shift" : ""
+                className={`content-wrapper ${isSidebarOpen ? "sidebar-expanded" : ""
                     }`}
             >
 

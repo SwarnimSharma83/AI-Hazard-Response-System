@@ -1,40 +1,41 @@
-.app-layout {
-
-    display: flex;
-
-    min-height: 100vh;
-
-    background: var(--background);
-
+.app-layout{
+    display:flex;
+    min-height:100vh;
+    background:var(--background);
 }
 
-.page-content {
-
-    flex: 1;
-
-    padding: 32px;
-
-    overflow-y: auto;
-
-}
-
+/* ---------- Main Content ---------- */
 
 .content-wrapper{
-
     flex:1;
-
-    transition:all .35s ease;
-
+    display:flex;
+    flex-direction:column;
     min-width:0;
-
+    transition:margin-left .35s ease;
 }
+
+/* Desktop */
 
 @media(min-width:992px){
 
-    .content-shift{
+    .sidebar-expanded{
 
-        transform:translateX(260px);
+        margin-left:260px;
 
     }
+
+}
+
+/* ---------- Page ---------- */
+
+.page-content{
+
+    flex:1;
+
+    padding:32px;
+
+    overflow-x:hidden;
+
+    overflow-y:auto;
 
 }

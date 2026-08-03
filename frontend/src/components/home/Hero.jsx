@@ -1,9 +1,21 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 import heroImage from "../../assets/hero.png";
 
 import "./home.css";
 
 function Hero() {
+    const navigate = useNavigate();
+    const { user } = useAuth();
+
+    const handleStartDetection = () => {
+        if (user) {
+            navigate("/simulation");
+        } else {
+            navigate("/login");
+        }
+    };
+
     return (
         <section className="hero">
 
@@ -29,12 +41,12 @@ function Hero() {
 
                 <div className="hero-buttons">
 
-                    <Link
-                        to="/simulation"
+                    <button
                         className="btn-primary"
+                        onClick={handleStartDetection}
                     >
                         Start Detection
-                    </Link>
+                    </button>
 
                     <Link
                         to="/dashboard"

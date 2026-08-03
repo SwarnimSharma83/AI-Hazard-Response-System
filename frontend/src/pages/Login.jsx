@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useAuth } from "../context/AuthContext";
+import { Link } from "react-router-dom";
+import AuthLayout from "../components/auth/AuthLayout";
 
 function Login() {
 
@@ -39,7 +41,7 @@ function Login() {
 
             alert("Login Successful");
 
-            navigate("/dashboard");
+            navigate("/");
 
         }
 
@@ -59,45 +61,72 @@ function Login() {
 
     return (
 
-        <section className="auth-page">
+       <AuthLayout
+        title="Welcome Back"
+        subtitle="Sign in to continue monitoring industrial safety."
+    >
 
-            <h1>Login</h1>
+        <form
+            className="auth-form"
+            onSubmit={handleLogin}
+        >
 
-            <form onSubmit={handleLogin}>
+            <label>
+
+                Email
 
                 <input
-
                     type="email"
-
-                    placeholder="Email"
-
+                    placeholder="Enter your email"
                     value={email}
-
                     onChange={(e) => setEmail(e.target.value)}
-
+                    required
                 />
+
+            </label>
+
+            <label>
+
+                Password
 
                 <input
-
                     type="password"
-
-                    placeholder="Password"
-
+                    placeholder="Enter your password"
                     value={password}
-
                     onChange={(e) => setPassword(e.target.value)}
-
+                    required
                 />
 
-                <button type="submit">
+            </label>
 
-                    Login
+            <button
+                type="submit"
+                className="btn-primary auth-submit"
+            >
 
-                </button>
+                Login
 
-            </form>
+            </button>
 
-        </section>
+        </form>
+
+        <div className="auth-footer">
+
+            <p>
+
+                Don't have an account?{" "}
+
+                <Link to="/signup">
+
+                    Create Account
+
+                </Link>
+
+            </p>
+
+        </div>
+
+    </AuthLayout>
 
     );
 

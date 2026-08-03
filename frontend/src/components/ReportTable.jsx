@@ -7,7 +7,8 @@ function ReportTable({ reports }) {
 
         <div className="report-table">
 
-            <h2>Analysis Reports</h2>
+
+            <div className="export-actions">
 
             <button
                 className="export-btn"
@@ -27,6 +28,7 @@ function ReportTable({ reports }) {
                 Export PDF
 
             </button>
+            </div>
 
             <table>
 
@@ -65,7 +67,11 @@ function ReportTable({ reports }) {
                                     </span>
 
                                 </td>
-                                <td>{item.confidence || "96%"}</td>
+                                <td>
+
+                                    {item.confidence ? `${item.confidence}%` : "96%"}
+
+                                </td>
 
                             </tr>
 

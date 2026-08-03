@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
-
-import DashboardCard from "../components/DashboardCard";
+import DashboardCard from "../components/dashboard/DashboardCard";
 import HazardChart from "../components/HazardChart";
 import AnalysisTable from "../components/AnalysisTable";
 import SeverityChart from "../components/SeverityChart";
 import DailyTrendChart from "../components/DailyTrendChart";
+import PageHeader from "../components/common/PageHeader";
+import SectionCard from "../components/common/SectionCard";
 
 import { getDashboardData } from "../services/dashboardApi";
 
 import "../styles/pages.css";
+import { FileText, TriangleAlert, ShieldAlert, CalendarDays } from "lucide-react";
 
 function Dashboard() {
 
@@ -32,6 +34,10 @@ function Dashboard() {
 
             const data = await getDashboardData();
 
+            console.log("Dashboard API Response:", data);
+
+            console.log(data.recentReports);
+
             setDashboard(data);
 
         }
@@ -48,57 +54,71 @@ function Dashboard() {
 
         <section className="dashboard-page">
 
-            <h1>Industrial Safety Dashboard</h1>
-
-            <p>
-                Live monitoring of industrial hazard analysis.
-            </p>
+            <PageHeader
+                title="Industrial Safety Dashboard"
+                subtitle="Monitor hazard detection insights, severity trends, and recent industrial analyses."
+            />
 
             <div className="dashboard-grid">
 
                 <DashboardCard
                     title="Total Reports"
                     value={dashboard.totalReports}
-                    color="blue"
+                    subtitle="Total analyses generated"
+                    icon={<FileText size={28} />}
                 />
 
                 <DashboardCard
                     title="Hazard Types"
                     value={dashboard.hazardCounts.length}
-                    color="red"
+                    subtitle="Unique hazards detected"
+                    icon={<TriangleAlert size={28} />}
                 />
 
                 <DashboardCard
                     title="Severity Levels"
                     value={dashboard.severityCounts.length}
-                    color="orange"
+                    subtitle="Current severity categories"
+                    icon={<ShieldAlert size={28} />}
                 />
 
                 <DashboardCard
                     title="Analysis Days"
                     value={dashboard.dailyReports.length}
-                    color="green"
+                    subtitle="Days with recorded analyses"
+                    icon={<CalendarDays size={28} />}
                 />
 
             </div>
 
             <div className="charts-grid">
 
+                <SectionCard title="Hazard Distribution">
                 <HazardChart
                     hazardCounts={dashboard.hazardCounts}
                 />
+                </SectionCard>
+
+                <SectionCard title="Severity Breakdown">
 
                 <SeverityChart
                     severityCounts={dashboard.severityCounts}
                 />
+                </SectionCard>
 
+                <SectionCard title="Daily Analysis Trends">
                 <DailyTrendChart
                     dailyReports={dashboard.dailyReports}
                 />
+                </SectionCard>
 
             </div>
 
+            <SectionCard title="Recent Analyses">
+
             <AnalysisTable reports={dashboard.recentReports || []} />
+
+            </SectionCard>
 
         </section>
 

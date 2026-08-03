@@ -4,7 +4,7 @@ function AnalysisTable({ reports }) {
 
         <div className="analysis-table">
 
-            <h2>Recent Analysis</h2>
+            {/* <h2>Recent Analysis</h2> */}
 
             <table>
 
