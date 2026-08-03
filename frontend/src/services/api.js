@@ -5,11 +5,30 @@ const API = axios.create({
 });
 
 export const analyzeImage = async (formData) => {
+
+    const token = localStorage.getItem("token");
+
     const response = await API.post("/api/analyze", formData, {
         headers: {
-            "Content-Type": "multipart/form-data",
+            Authorization: `Bearer ${token}`
         },
     });
+
+    return response.data;
+};
+
+export const getDashboardData = async () => {
+
+    const token = localStorage.getItem("token");
+
+    const response = await API.get(
+        "/api/dashboard",
+        {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        }
+    );
 
     return response.data;
 };

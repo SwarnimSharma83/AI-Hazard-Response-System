@@ -1,0 +1,41 @@
+.app-layout{
+    display:flex;
+    min-height:100vh;
+    background:var(--background);
+}
+
+/* ---------- Main Content ---------- */
+
+.content-wrapper{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    transition:margin-left .35s ease;
+}
+
+/* Desktop */
+
+@media(min-width:992px){
+
+    .sidebar-expanded{
+
+        margin-left:260px;
+
+    }
+
+}
+
+/* ---------- Page ---------- */
+
+.page-content{
+
+    flex:1;
+
+    padding:32px;
+
+    overflow-x:hidden;
+
+    overflow-y:auto;
+
+}

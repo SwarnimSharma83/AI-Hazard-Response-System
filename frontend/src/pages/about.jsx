@@ -1,3 +1,17 @@
+import PageHeader from "../components/common/PageHeader";
+import SectionCard from "../components/common/SectionCard";
+
+import {
+    Camera,
+    TriangleAlert,
+    BarChart3,
+    FileText,
+    Cpu,
+    MapPinned,
+    Bell,
+    ShieldCheck
+} from "lucide-react";
+
 import "../styles/pages.css";
 
 function About() {
@@ -6,52 +20,92 @@ function About() {
 
         <section className="about-page">
 
-            <h1>About The Project</h1>
+            <PageHeader
+                title="About Sentra"
+                subtitle="A smart industrial hazard detection platform designed to improve workplace safety through intelligent image analysis."
+            />
 
-            <p>
+            <SectionCard title="🎯 Our Mission">
 
-                AI-Powered Industrial Hazard Response & Safety Simulation System
-                is a full-stack web application designed to help identify
-                industrial hazards from uploaded images and provide
-                safety recommendations.
+                <p className="about-text">
 
-            </p>
+                    Sentra enables industries to detect workplace hazards
+                    from uploaded images, assess their severity, and
+                    generate actionable safety recommendations.
+                    The platform combines computer vision,
+                    modern web technologies, and analytics
+                    to assist safety officers in making
+                    faster and more informed decisions.
 
-            <h2>Key Features</h2>
+                </p>
 
-            <ul>
+            </SectionCard>
 
-                <li>Image Upload</li>
+            <SectionCard title="✨ Key Features">
 
-                <li>Hazard Detection</li>
+                <div className="feature-grid">
 
-                <li>Safety Recommendations</li>
+                    <div className="feature-item">
+                        <Camera size={28}/>
+                        <span>Image Upload</span>
+                    </div>
 
-                <li>Industrial Dashboard</li>
+                    <div className="feature-item">
+                        <TriangleAlert size={28}/>
+                        <span>Hazard Detection</span>
+                    </div>
 
-                <li>Report Generation</li>
+                    <div className="feature-item">
+                        <BarChart3 size={28}/>
+                        <span>Analytics Dashboard</span>
+                    </div>
 
-                <li>CSV & PDF Export</li>
+                    <div className="feature-item">
+                        <FileText size={28}/>
+                        <span>Report Generation</span>
+                    </div>
 
-            </ul>
+                </div>
 
-            <h2>Technology Stack</h2>
+            </SectionCard>
 
-            <ul>
+            <SectionCard title="🛠 Technology Stack">
 
-                <li>React.js</li>
+                <div className="tech-grid">
 
-                <li>Express.js</li>
+                    <span>⚛ React</span>
 
-                <li>Node.js</li>
+                    <span>🟢 Node.js</span>
 
-                <li>Axios</li>
+                    <span>🚀 Express</span>
 
-                <li>Multer</li>
+                    <span>🍃 MongoDB</span>
 
-                <li>Recharts</li>
+                    <span>🤖 Gemini AI</span>
 
-            </ul>
+                    <span>📈 Recharts</span>
+
+                </div>
+
+            </SectionCard>
+
+            <SectionCard title="🚀 Roadmap">
+
+                <div className="roadmap-list">
+
+                    <div><ShieldCheck size={20}/> Image Hazard Detection</div>
+
+                    <div><ShieldCheck size={20}/> Dashboard & Reports</div>
+
+                    <div><Cpu size={20}/> Live CCTV Integration</div>
+
+                    <div><Bell size={20}/> Smart Notifications</div>
+
+                    <div><MapPinned size={20}/> Location Tracking</div>
+
+                </div>
+
+            </SectionCard>
 
         </section>
 

@@ -2,6 +2,8 @@ import { useState } from "react";
 import "../styles/pages.css";
 import { analyzeImage } from "../services/api";
 import LoadingSpinner from "../components/LoadingSpinner";
+import PageHeader from "../components/common/PageHeader";
+import SectionCard from "../components/common/SectionCard";
 
 function Simulation() {
     const [preview, setPreview] = useState(null);
@@ -25,36 +27,35 @@ function Simulation() {
 
     const handleAnalyze = async () => {
 
-    if (!selectedImage) {
-
-        alert("Please upload an image first.");
-
+         if (!selectedImage) {
+        alert("Please select an image");
         return;
     }
+
+    const formData = new FormData();
+    formData.append("image", selectedImage);
 
     try {
 
         setLoading(true);
 
-        const formData = new FormData();
-
-        formData.append("image", selectedImage);
-
         const data = await analyzeImage(formData);
+
+        console.log(data);
 
         setResult(data);
 
     }
+    catch(err){
 
-    catch (error) {
+        console.log(err);
 
-        console.error(error);
+        console.log(err.response);
 
-        alert("Analysis failed.");
+        alert(err.response?.data?.message || "Analysis failed");
 
     }
-
-    finally {
+    finally{
 
         setLoading(false);
 
@@ -64,24 +65,45 @@ function Simulation() {
   return (
     <section className="simulation-page">
 
-      <h1>Industrial Hazard Analysis</h1>
+          <PageHeader
+              title="Industrial Hazard Analysis"
+              subtitle="Upload an industrial image to detect hazards, assess severity, and receive AI-powered safety recommendations."
+          />
 
-      <p>
-        Upload an industrial hazard image for AI-powered analysis.
-      </p>
+          <SectionCard title="Upload Image">
 
-      <div className="upload-box">
+              <label className="upload-box">
 
-        <input
-          type="file"
-          accept="image/*"
-          onChange={handleImageChange}
-        />
+                  <div className="upload-content">
 
-      </div>
+                      <div className="upload-icon">
 
+                          📤
+
+                      </div>
+
+                      <h3>Drag & Drop Your Image</h3>
+
+                      <p>or click anywhere to browse</p>
+
+                      <small>PNG • JPG • JPEG</small>
+
+                  </div>
+
+                  <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageChange}
+                      hidden
+                  />
+
+              </label>
+
+          </SectionCard>
       {
                 preview && (
+
+                    <SectionCard title="Image Preview"> 
 
                     <div className="preview-container">
 
@@ -94,6 +116,7 @@ function Simulation() {
                         />
 
                     </div>
+                    </SectionCard>
 
                 )
             }
@@ -107,6 +130,8 @@ function Simulation() {
 
       {
     result && (
+
+        <SectionCard title="Hazard Assessment">
 
         <div className="result-card">
 
@@ -141,6 +166,8 @@ function Simulation() {
             </p>
 
         </div>
+
+        </SectionCard>
 
     )
 }

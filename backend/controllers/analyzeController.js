@@ -23,6 +23,8 @@ const analyzeImage = async (req, res) => {
             req.file.mimetype
         );
 
+        console.log(aiResponse);
+
         const cleanResponse = aiResponse
             .replace(/```json/g, "")
             .replace(/```/g, "")
@@ -30,7 +32,28 @@ const analyzeImage = async (req, res) => {
 
         const aiData = JSON.parse(cleanResponse);
 
+        const hazard = aiData.hazardType.toLowerCase();
+
+        if (hazard.includes("fire"))
+            aiData.hazardType = "Fire";
+
+        else if (hazard.includes("elect"))
+            aiData.hazardType = "Electrical";
+
+        else if (hazard.includes("chemical"))
+            aiData.hazardType = "Chemical";
+
+        else if (hazard.includes("gas"))
+            aiData.hazardType = "Gas";
+
+        else if (hazard.includes("machine"))
+            aiData.hazardType = "Machinery";
+
+        else
+            aiData.hazardType = "Other";
+
         const reportData = {
+            user: req.user.id, 
             hazardType: aiData.hazardType,
             location: "Unknown",
             severity: aiData.severity,
@@ -58,7 +81,11 @@ const analyzeImage = async (req, res) => {
 const getReports = async (req, res) => {
     try {
 
-        const reports = await Report.find().sort({ createdAt: -1 });
+        const reports = await Report.find({
+            user: req.user.id,
+        }).sort({
+            createdAt: -1,
+        });
 
         res.status(200).json(reports);
 
