@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import API from "../services/api";
 import { Link } from "react-router-dom";
 import AuthLayout from "../components/auth/AuthLayout";
 
@@ -18,9 +18,9 @@ function Signup() {
 
         try {
 
-            const response = await axios.post(
+            const response = await API.post(
 
-                "http://localhost:5000/api/auth/signup",
+                "/api/auth/signup",
 
                 {
                     name,
