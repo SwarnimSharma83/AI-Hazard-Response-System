@@ -18,17 +18,11 @@ function Signup() {
 
         try {
 
-            const response = await API.post(
-
-                "/api/auth/signup",
-
-                {
-                    name,
-                    email,
-                    password,
-                }
-
-            );
+            const response = await API.post("/api/auth/signup", {
+                name,
+                email,
+                password,
+            });
 
             alert(response.data.message);
 
